@@ -88,7 +88,7 @@ end
 function PhySMC.forward_step(sim::BulletSim, st::BulletState)
     # progress by `st.step_dur`
     dt::Float64 = 0.0
-    while dt <= sim.step_dur
+    while dt < sim.step_dur
         @pycall pb.stepSimulation(;
                                   physicsClientId = sim.client
                                   )::PyObject
